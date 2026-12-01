@@ -1,0 +1,28 @@
+/* Alternating full-width graphite bands establish a clear page rhythm. */
+main section[id]{position:relative;isolation:isolate}
+main section[id]::before{content:"";position:absolute;inset-block:0;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none;background:var(--section-fill,transparent);border-top:1px solid var(--section-rule,transparent)}
+#benefits{--section-fill:#111214;--section-rule:#ffffff15;padding-block:76px 72px!important;border-top:0}
+.strip{margin-top:0;background:#0a0a0b;border-color:#ffffff18}
+#works{--section-fill:#090909;padding-block:100px}
+#mobile{--section-fill:#1b1c1f;--section-rule:#ffffff20;padding-block:82px}
+#mobile .pd{padding-block:0}
+#mobile .eyebrow{color:#b4b4b4}
+#about{--section-fill:#0c0c0d;padding-block:96px}
+#services{--section-fill:#191a1c;--section-rule:#ffffff20;padding-block:96px}
+#services .service-editorial{border-color:#ffffff30}
+#services .service-detail{border-color:#ffffff25}
+#services .service-thesis,#services .service-expanded>p{color:#b0b0b0}
+#services .scope-note>p{color:#aaa}
+#project-builder{--section-fill:#090909;padding-block:100px}
+#process{--section-fill:#18191b;--section-rule:#ffffff20;padding-block:88px}
+#process .process-shell{background:#0d0e10;border-color:#ffffff2b}
+#process .process-shell .steps{min-height:225px}
+#why{--section-fill:#0b0b0c;padding-block:96px}
+#faq{--section-fill:#1a1b1e;--section-rule:#ffffff20;padding-block:88px}
+#faq .main-faq,#faq .main-faq details{border-color:#ffffff28}
+#faq .main-faq details p{color:#b2b2b2}
+#contact{--section-fill:#090909;padding-block:100px 48px}
+.detail-footer{margin-top:28px;background:#111214;border-top-color:#ffffff24}
+#mobile .quiet,#services .quiet,#process .quiet,#faq .quiet{color:#aaa}
+@media(max-width:860px){#works,#about,#services,#project-builder,#why{padding-block:78px}#mobile,#process,#faq{padding-block:72px}#contact{padding-block:78px 38px}}
+@media(max-width:680px){#benefits{padding-block:54px!important}#works,#mobile,#about,#services,#project-builder,#process,#why,#faq{padding-block:62px}#contact{padding-block:62px 30px}#process .process-shell .steps{min-height:285px}.detail-footer{margin-top:20px}.principle-grid{gap:22px}.principle-points{margin-top:18px}}

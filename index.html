@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Mercura — веб-студия: лендинги, интернет-магазины и 3D-сайты с живой анимацией. Удобно на компьютере и телефоне. Заказ в Telegram @mercura_manager.">
-<meta name="theme-color" content="#07070c">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#090909">
+<link rel="icon" type="image/svg+xml" href="assets/mercura-monogram.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mercura">
 <meta property="og:title" content="Mercura — сайты, которые текут как ртуть и продают">
 <meta property="og:description" content="Лендинги, магазины и 3D-сайты с живой анимацией. Посмотрите работы и напишите в Telegram.">
-<meta property="og:url" content="https://mercurastudios.vercel.app/">
-<meta property="og:image" content="https://mercurastudios.vercel.app/og.png">
+<meta property="og:url" content="https://mercurastudios-voxw.vercel.app/">
+<meta property="og:image" content="https://mercurastudios-voxw.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>Mercura Studio</title>
+<title>Mercura — дизайн и разработка сайтов</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>html,body{margin:0;background:#07070c}</style>
-<script src="metrika.js"></script>
+<style>html,body{margin:0;background:#090909}</style>
+<!-- Analytics disabled in local design preview. -->
 </head>
 <body>
 <style>
@@ -530,7 +530,7 @@ a.work{text-decoration:none;color:inherit}
 .handle-k{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;margin-top:22px}
 .promise{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:14.5px}
 .promise li{display:flex;gap:10px}
-.promise li::before{content:"→";color:var(--i1);font-family:var(--mono)}
+.promise li::before{content:"";color:var(--i1);font-family:var(--mono)}
 form{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:30px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
 label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:8px}
 .consent{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font:400 13px/1.5 var(--body);color:var(--muted);flex-direction:row;cursor:pointer}
@@ -557,97 +557,22 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding-block:28px}
 .reveal.pre{transform:translateY(24px);opacity:.25}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal.pre{transform:none;opacity:1}}
 </style>
+<link rel="stylesheet" href="preview-theme.css">
+<link rel="stylesheet" href="mercura-detail.css">
+<link rel="stylesheet" href="mercura-sections.css">
+<link rel="stylesheet" href="mercura-flow.css">
+<link rel="stylesheet" href="mercura-compact.css">
 
 <div class="grid-bg" aria-hidden="true"></div>
 
-<div class="preload" id="preload" aria-hidden="true"><canvas class="pl-cv" id="plCv" width="168" height="168"></canvas><div class="pl-word irid">MERCURA</div><div class="pl-bar"><i></i></div></div>
-<script>
-/* ---------- preloader: the ring starts empty and fills with liquid in 1.5 s (spring-water surface, bubbles, splashes) ---------- */
-(function(){
-  const pl=document.getElementById('preload'),cv=document.getElementById('plCv');if(!pl)return;
-  const FILL=1500,HOLD=350;
-  const t0=performance.now();let loaded=document.readyState==='complete',filledAt=0,gone=false;
-  window.addEventListener('load',()=>{loaded=true;});
-  const hide=()=>{if(gone)return;gone=true;pl.classList.add('done');setTimeout(()=>pl.remove(),900);};
-  setTimeout(hide,4500); // never block the site
-  if(!cv||!cv.getContext){setTimeout(hide,FILL);return;}
-  const dpr=Math.min(window.devicePixelRatio||1,2),S=168;cv.width=S*dpr;cv.height=S*dpr;
-  const g=cv.getContext('2d');g.scale(dpr,dpr);
-  const C=S/2,RO=62,RI=36,TOP=C-RO,BOT=C+RO;
-  const N=56,dx=(2*RO)/(N-1),h=new Float32Array(N),v=new Float32Array(N);
-  const parts=[],bubbles=[];
-  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
-  const cols=['#7ef9ff','#b48cff','#ff8ad8','#ffd27a'];
-  function splash(i,force){i=Math.max(1,Math.min(N-2,i|0));v[i]+=force;v[i-1]+=force*.5;v[i+1]+=force*.5;
-    for(let k=0;k<3;k++)parts.push({x:C-RO+i*dx,y:0,vx:(Math.random()-.5)*60,vy:-60-Math.random()*90*Math.min(1,Math.abs(force)/120),life:1,c:cols[(Math.random()*4)|0],fresh:true});}
-  // pointer stirs the liquid
-  let px=null;
-  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(S/r.width);const i=Math.round((x-(C-RO))/dx);if(px!==null&&Math.abs(x-px)>2)splash(i,(x-px)*6);px=x;});
-  cv.addEventListener('pointerleave',()=>{px=null;});
-  let last=t0,acc=0,pour=0;
-  function step(dt,level){
-    // springs pull each column to the rising level; neighbours share motion (wave propagation)
-    for(let i=0;i<N;i++){v[i]+=(-38*h[i]-3.2*v[i])*dt;}
-    for(let pass=0;pass<4;pass++)for(let i=0;i<N;i++){
-      if(i>0){const d=.18*(h[i]-h[i-1]);v[i-1]+=d*60*dt;v[i]-=d*60*dt;}
-      if(i<N-1){const d=.18*(h[i]-h[i+1]);v[i+1]+=d*60*dt;v[i]-=d*60*dt;}}
-    for(let i=0;i<N;i++)h[i]+=v[i]*dt;
-    for(let k=parts.length-1;k>=0;k--){const p=parts[k];if(p.fresh){p.y=level+h[Math.round((p.x-(C-RO))/dx)]||level;p.fresh=false;}
-      p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*1.4;if(p.life<=0||p.y>level+4&&p.vy>0)parts.splice(k,1);}
-    for(let k=bubbles.length-1;k>=0;k--){const b=bubbles[k];b.y-=b.s*dt;b.x+=Math.sin(b.y*.15+b.p)*.25;if(b.y<level+2)bubbles.splice(k,1);}
-  }
-  function draw(now,level,fillK){
-    g.clearRect(0,0,S,S);
-    // empty ring outline
-    g.lineWidth=1.2;g.strokeStyle='rgba(180,140,255,'+(.35*(1-fillK)+.15)+')';
-    g.beginPath();g.arc(C,C,RO-.6,0,Math.PI*2);g.stroke();g.beginPath();g.arc(C,C,RI+.6,0,Math.PI*2);g.stroke();
-    g.save();
-    g.beginPath();g.arc(C,C,RO,0,Math.PI*2);g.arc(C,C,RI,0,Math.PI*2,true);g.clip('evenodd');
-    // liquid body
-    const sh=(now/1000)*40%(4*RO);
-    const gr=g.createLinearGradient(C-RO-sh,TOP,C+RO*3-sh,BOT);
-    for(let k=0;k<=8;k++)gr.addColorStop(k/8,cols[k%4]);
-    g.beginPath();g.moveTo(C-RO,BOT+2);
-    for(let i=0;i<N;i++)g.lineTo(C-RO+i*dx,level+h[i]);
-    g.lineTo(C+RO,BOT+2);g.closePath();g.fillStyle=gr;g.fill();
-    // glossy depth + surface highlight
-    const dg=g.createLinearGradient(0,level,0,BOT);dg.addColorStop(0,'rgba(255,255,255,.18)');dg.addColorStop(.25,'rgba(255,255,255,0)');dg.addColorStop(1,'rgba(10,10,20,.35)');
-    g.fillStyle=dg;g.fill();
-    g.beginPath();for(let i=0;i<N;i++){const y=level+h[i];i?g.lineTo(C-RO+i*dx,y):g.moveTo(C-RO,y);}
-    g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.4;g.stroke();
-    // bubbles + droplets
-    for(const b of bubbles){g.beginPath();g.arc(b.x,b.y,b.r,0,Math.PI*2);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.8;g.stroke();}
-    for(const p of parts){g.globalAlpha=Math.max(0,p.life);g.beginPath();g.arc(p.x,p.y,2.2,0,Math.PI*2);g.fillStyle=p.c;g.fill();}
-    g.globalAlpha=1;
-    // specular sheen on the ring tube
-    const hl=g.createRadialGradient(C-RO*.45,C-RO*.55,2,C-RO*.45,C-RO*.55,RO*.9);hl.addColorStop(0,'rgba(255,255,255,.28)');hl.addColorStop(1,'rgba(255,255,255,0)');
-    g.fillStyle=hl;g.fillRect(0,0,S,S);
-    g.restore();
-  }
-  function frame(now){
-    if(gone&&!pl.isConnected)return;
-    const el=now-t0,fillK=Math.min(1,el/FILL);
-    const level=BOT-(BOT-TOP+6)*ease(fillK);
-    let dt=Math.min(.05,(now-last)/1000);last=now;
-    // pouring impulses while filling, a final slosh when full
-    pour+=dt;
-    if(fillK<1&&pour>.09){pour=0;splash(N/2+(Math.random()-.5)*N*.7,-(40+Math.random()*90));
-      if(level<BOT-6)bubbles.push({x:C+(Math.random()-.5)*RO*1.6,y:BOT-4,r:1+Math.random()*2.2,s:30+Math.random()*50,p:Math.random()*6});}
-    if(fillK>=1&&!filledAt){filledAt=now;splash(N*.3,-140);splash(N*.7,-120);}
-    acc+=dt;while(acc>1/120){step(1/120,level);acc-=1/120;}
-    draw(now,level,fillK);
-    if(filledAt&&now-filledAt>HOLD&&loaded)hide();
-    requestAnimationFrame(frame);
-  }
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){draw(t0,TOP-6,1);setTimeout(hide,600);return;}
-  requestAnimationFrame(frame);
-})();
-</script>
+<div class="preload" id="preload" aria-hidden="true"><div class="pl-word" aria-label="MERCURA"><span aria-hidden="true" style="--letter:0">M</span><span aria-hidden="true" style="--letter:1">E</span><span aria-hidden="true" style="--letter:2">R</span><span aria-hidden="true" style="--letter:3">C</span><span aria-hidden="true" style="--letter:4">U</span><span aria-hidden="true" style="--letter:5">R</span><span aria-hidden="true" style="--letter:6">A</span></div></div>
+<script src="mercura-intro.js"></script>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Mercura — наверх"><i></i>MERCURA</a>
-    <nav class="links" aria-label="Разделы">
-      <a href="#works">Работы</a><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#why">Почему я</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">Меню <span aria-hidden="true">☰</span></button>
+    <nav class="links" id="main-navigation" aria-label="Разделы">
+      <a href="#works">Работы</a><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#faq">Вопросы</a>
     </nav>
     <a class="btn sm prime" href="#contact">Обсудить проект</a>
   </div>
@@ -657,266 +582,92 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding-block:28px}
   <div class="wrap">
     <section class="hero" style="padding-top:56px">
       <div>
-        <div class="status"><b></b>Принимаю заказы · пишите в Telegram</div>
+        <div class="status"><b></b>Независимая веб-студия / Москва</div>
         <h1><span class="line">Сайты, которые</span><span class="line irid">текут как ртуть</span><span class="line">и продают</span></h1>
-        <p class="lead">Mercura — веб-студия одного разработчика. Делаю лендинги, магазины и 3D-сайты с живой анимацией, которые одинаково удобны на компьютере и на телефоне и запоминаются с первого экрана.</p>
+        <p class="lead">Лендинги, магазины и корпоративные сайты — от структуры до запуска.</p>
         <p class="term" aria-live="off"><span class="p">mercura@studio:~$</span> <span id="typed"></span><span class="cur"></span></p>
         <div class="cta">
-          <a class="btn prime" href="#contact">Узнать стоимость →</a>
+          <a class="btn prime" href="#services">Выбрать формат сайта</a>
           <a class="btn ghost" href="#works">Смотреть работы</a>
         </div>
       </div>
-      <div class="stage-wrap">
+      <div class="stage-wrap"><img class="stage-static" src="apple-touch-icon.png" alt="" aria-hidden="true">
         <div class="halo"></div>
         <canvas id="stage" aria-label="Трёхмерный логотип Mercura: жидкое переливающееся кольцо. Его можно вращать."></canvas>
         <div class="tagpin t1">WebGL · <em>live</em></div>
         <div class="tagpin t2">GLSL shader · <em>live</em></div>
-        <div class="tagpin t3">потяни кольцо ↻</div>
       </div>
     </section>
 
-      <section id="benefits" style="padding-top:40px">
-      <p class="eyebrow">Зачем бизнесу сайт<span class="qm" style="margin-left:-6px">?</span></p>
-      <h2>Красивый сайт работает<br><span class="irid">на вашу компанию</span></h2>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef9ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient>
-<linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b48cff"/><stop offset="1" stop-color="#ff8ad8"/></linearGradient>
-<linearGradient id="gC" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8ad8"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
-<linearGradient id="gD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#7ef9ff"/></linearGradient>
-<linearGradient id="gE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7ef9ff"/><stop offset="1" stop-color="#6fffb0"/></linearGradient>
-</defs></svg>
-      <div class="bens">
-        <div class="ben reveal" ><div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="st" cx="24" cy="24" r="17" stroke="url(#gA)"/><g class="ticks" stroke="url(#gA)"><path d="M24 9.5v3M24 35.5v3M9.5 24h3M35.5 24h3"/></g><path class="hh st" d="M24 24v-8" stroke="#b48cff"/><path class="mh st" d="M24 24V11" stroke="#7ef9ff"/><circle cx="24" cy="24" r="2.2" fill="#7ef9ff"/></svg></div><h3>Работает без выходных</h3><p>Принимает заявки, пока вы занимаетесь делом.</p></div>
-        <div class="ben reveal" ><div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="st sh" d="M24 6l14 6v10c0 10-6 17-14 20-8-3-14-10-14-20V12z" stroke="url(#gB)"/><path class="sh2" d="M24 6l14 6v10c0 10-6 17-14 20-8-3-14-10-14-20V12z" fill="url(#gB)"/><path class="st chk" pathLength="1" d="M17 24.5l5 5 9-10" stroke="url(#gB)"/></svg></div><h3>Внушает доверие</h3><p>Людям проще отдать деньги компании с хорошим сайтом.</p></div>
-        <div class="ben reveal" ><div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="b b1" x="9" y="26" width="7" height="14" rx="2" fill="url(#gC)"/><rect class="b b2" x="20.5" y="18" width="7" height="22" rx="2" fill="url(#gC)"/><rect class="b b3" x="32" y="10" width="7" height="30" rx="2" fill="url(#gC)"/><path class="st spark" d="M8 18l9-6 7 4 13-9" stroke="#ffd27a" pathLength="1"/></svg></div><h3>Выделяет среди конкурентов</h3><p>Вы на шаг впереди тех, у кого сайт из шаблона.</p></div>
-        <div class="ben reveal" ><div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="st" x="5" y="9" width="28" height="20" rx="3" stroke="url(#gD)"/><path class="st" d="M14 36h10M19 29v7" stroke="url(#gD)"/><rect class="scr" x="9" y="13" width="20" height="3" rx="1.5" fill="url(#gD)"/><rect class="scr s2" x="9" y="19" width="13" height="2.4" rx="1.2" fill="#ffffff55"/><g class="ph"><rect x="31" y="17" width="12" height="22" rx="3" fill="#0d0d16" stroke="url(#gD)" stroke-width="2"/><rect class="scr" x="34" y="21" width="6" height="2.4" rx="1.2" fill="url(#gD)"/><rect class="scr s2" x="34" y="26" width="4" height="2" rx="1" fill="#ffffff55"/></g></svg></div><h3>Удобен с любого устройства</h3><p>Клиенту одинаково удобно и с компьютера, и с телефона.</p></div>
-        <div class="ben reveal" ><div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="st base" d="M4 26h9l5-13 8 24 5-11h13" stroke="#ffffff22"/><path class="st run" pathLength="1" d="M4 26h9l5-13 8 24 5-11h13" stroke="url(#gE)"/><circle class="dot" cx="44" cy="26" r="2.6" fill="#6fffb0"/></svg></div><h3>Продаёт за вас</h3><p>Сайт сам рассказывает о ваших преимуществах и подводит клиента к покупке.</p></div>
-      </div>
-    </section>
+      
   </div>
 
-  <div class="strip"><i class="strip-beam t" aria-hidden="true"></i><i class="strip-beam b" aria-hidden="true"></i>
-    <div class="wrap strip-in"><span style="--c:var(--i1)">Лендинги</span><span style="--c:var(--i2)">3D / WebGL</span><span style="--c:var(--i3)">Интернет-магазины</span><span style="--c:var(--i4)">Анимация</span><span style="--c:var(--i1)">Адаптив</span><span style="--c:var(--i2)">Корпоративные сайты</span><span style="--c:var(--i3)">Telegram-боты для заявок</span></div>
-  </div>
+  
 
   <div class="wrap">
-    <section id="works">
-      <div class="head-row">
-        <div>
-          <p class="eyebrow">Работы</p>
-          <h2>Три направления,<br>три разных характера</h2>
+    <section id="works"><div class="section-heading"><div><p class="eyebrow">Избранные работы</p><h2>Работы <span class="quiet">Mercura.</span></h2></div><p>Выберите проект и откройте рабочее демо.</p></div><div class="case-filters" role="group" aria-label="Тип проекта"><button data-case-filter="all" aria-pressed="true">Все проекты</button><button data-case-filter="corporate" aria-pressed="false">Корпоративные</button><button data-case-filter="service" aria-pressed="false">Услуги</button><button data-case-filter="shop" aria-pressed="false">Магазины</button></div><div class="case-list"><article class="case-card " data-case-category="corporate"><a class="case-picture" aria-label="Открыть демо ARCA" href="arca.html"><img src="assets/kitchen.jpg" alt="ARCA: Архитектура и интерьер" loading="lazy"><span class="case-picture-brand arca">ARCA</span><span class="case-image-label">Архитектура и интерьер</span></a><div class="case-copy"><div class="case-overline"><span>Корпоративный сайт</span><span>Демо-концепт</span></div><h3>Пространство, в котором хочется остаться.</h3><p>Редакционная подача архитектуры: крупные фотографии, категории проектов и подробности без перегруженного интерфейса.</p><ul class="case-features"><li>6 проектов</li><li>Фильтры и избранное</li><li>Галерея и планировка</li><li>Заявка из кейса</li></ul><div class="case-actions"><a class="btn prime" href="arca.html">Открыть демо</a></div></div></article><article class="case-card reverse" data-case-category="service"><a class="case-picture" aria-label="Открыть демо TORQUE" href="torque.html"><img src="assets/torque-full-polo.jpg" alt="TORQUE: Детейлинг и уход" loading="lazy"><span class="case-picture-brand torque">TORQUE</span><span class="case-image-label">Детейлинг и уход</span></a><div class="case-copy"><div class="case-overline"><span>Сайт услуг</span><span>Демо-концепт</span></div><h3>Точность, которую видно до первого визита.</h3><p>Выразительный сайт сервиса: понятный состав услуг, выбор программы и расчёт ухода за автомобилем.</p><ul class="case-features"><li>6 программ</li><li>Калькулятор стоимости</li><li>Дополнительные опции</li><li>Перенос расчёта в заявку</li></ul><div class="case-actions"><a class="btn prime" href="torque.html">Открыть демо</a></div></div></article><article class="case-card " data-case-category="shop"><a class="case-picture" aria-label="Открыть демо FLORA" href="flora.html"><img src="assets/flora-editorial.jpg" alt="FLORA: Цветочная мастерская" loading="lazy"><span class="case-picture-brand flora">FLORA</span><span class="case-image-label">Цветочная мастерская</span></a><div class="case-copy"><div class="case-overline"><span>Интернет-магазин</span><span>Демо-концепт</span></div><h3>Красивый жест. Продуманный путь к покупке.</h3><p>Магазин с настроением: сезонные коллекции, составы, размеры букетов и полноценная демонстрация корзины.</p><ul class="case-features"><li>8 товаров</li><li>Поиск и сортировка</li><li>Размеры и составы</li><li>Корзина и доставка</li></ul><div class="case-actions"><a class="btn prime" href="flora.html">Открыть демо</a></div></div></article></div><p class="case-note">Концептуальные проекты для демонстрации дизайна и функций. Бренды вымышлены; оплата и отправка данных в демо отключены.</p></section>
+
+    <section id="mobile" class="lead-journey" aria-labelledby="journey-title">
+      <div class="journey-sticky">
+        <div class="journey-heading"><div><p class="eyebrow">От первого касания до диалога</p><h2 id="journey-title">Одно касание.<br><span class="quiet">И мы на связи.</span></h2></div><p class="journey-caption">Клиент оставляет заявку на сайте.<br>Я получаю её в Telegram и отвечаю лично.</p></div>
+        <div class="journey-stage" role="img" aria-label="Демонстрация: клиент отправляет заявку с телефона, она прилетает Семену в Telegram, клиент получает подтверждение.">
+          <div class="journey-handset" aria-hidden="true">
+            <div class="journey-phone-glow"></div>
+            <img class="journey-hand" src="assets/mercura-hand-phone.webp" alt="" loading="lazy" width="1024" height="1536">
+            <div class="journey-screen">
+              <div class="journey-statusbar"><b>9:41</b><span class="journey-system-icons"><svg viewBox="0 0 17 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="9" y="3" width="3" height="9" rx=".7"/><rect x="13.5" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12"><path d="M1 3.4a10.2 10.2 0 0 1 14 0M3.5 6a6.6 6.6 0 0 1 9 0M6.1 8.5a2.8 2.8 0 0 1 3.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="10.6" r="1"/></svg><svg class="journey-system-battery" viewBox="0 0 27 13"><rect x=".7" y=".7" width="22.6" height="11.6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><rect x="2.6" y="2.6" width="18.8" height="7.8" rx="1.3"/><path d="M25 4.3v4.4a2.4 2.4 0 0 0 0-4.4Z" opacity=".65"/></svg></span></div><div class="journey-island"></div>
+              <div class="journey-browser"><span>♧</span> mercura.studio <span>↻</span></div>
+              <div class="journey-site">
+                <div class="journey-site-nav"><span class="journey-logo"></span><b>MERCURA</b><span>☰</span></div>
+                <span class="journey-mini-eyebrow">ДИЗАЙН И РАЗРАБОТКА</span>
+                <h3>Сайты, которые<br><span>текут как ртуть</span><br>и продают</h3>
+                <p class="journey-mini-intro">От идеи до запуска.<br>С вашим характером.</p>
+                <div class="journey-mini-work"><div><img src="assets/kitchen.jpg" alt="" loading="lazy"><span>ARCA <i>Архитектура</i></span></div><div><img src="assets/flora-editorial.jpg" alt="" loading="lazy"><span>FLORA <i>Магазин цветов</i></span></div></div>
+                <div class="journey-mini-form"><span class="journey-form-title">Обсудим ваш проект?</span><div class="journey-field"><small>ВАШЕ ИМЯ</small><span>Александр</span><i>✓</i></div><div class="journey-field"><small>ЧТО НУЖНО</small><span>Сайт для моего бизнеса</span></div><div class="journey-field"><small>TELEGRAM</small><span>@alexander</span><i>✓</i></div><span class="journey-consent">☑ Согласие на обработку данных</span><div class="journey-submit"><span>Отправить заявку</span><b>↗</b></div><span class="journey-secure">Данные защищены · Отвечаю лично</span></div>
+              </div>
+              <div class="journey-phone-success"><span class="journey-check">✓</span><small>ВСЁ ПОЛУЧИЛОСЬ</small><b>Заявка<br>отправлена.</b><p>Спасибо, Александр.<br>Семен ответит вам в Telegram.</p><span class="journey-success-tag">На связи с Mercura</span></div>
+              <div class="journey-homebar"></div>
+            </div>
+            <div class="journey-tap" aria-hidden="true"></div>
+          </div>
+          <div class="journey-touch-hand" aria-hidden="true"><img src="assets/mercura-touch-hand.webp" alt="" width="1024" height="1024" loading="lazy"></div>
+          <div class="journey-flight" aria-hidden="true"><svg class="journey-envelope" viewBox="0 0 64 48"><rect x="2" y="2" width="60" height="44" rx="7"/><path d="M4 5L32 27 60 5M4 44L24 24M60 44L40 24"/></svg><svg class="journey-plane" viewBox="0 0 80 64"><path d="M3 29L76 3 54 60 34 39 3 29Z" fill="#eee"/><path d="M34 39L76 3 25 34" fill="#b1b4b7"/><path d="M34 39L33 56 45 49" fill="#70777d"/></svg></div>
+          <div class="journey-telegram" aria-hidden="true">
+            <div class="journey-windowbar"><span><i></i><i></i><i></i></span><small>Telegram Desktop</small><span>↗</span></div>
+            <div class="journey-chat-head"><div class="journey-avatar">С</div><div><b>Семен · Mercura</b><span><i></i> на связи</span></div><svg viewBox="0 0 24 24"><path d="M2 11L22 3 16 22 10 15 2 11Z" fill="currentColor"/><path d="M10 15L22 3 8 13" fill="#ffffff40"/></svg></div>
+            <div class="journey-chat-body"><div class="journey-awaiting"><svg viewBox="0 0 24 24"><path d="M2 11L22 3 16 22 10 15 2 11Z"/><path d="M10 15L22 3 8 13"/></svg><b>Ближе, чем кажется.</b><span>Заявка с сайта —<br>прямо в личный Telegram.</span></div><span class="journey-date">Сегодня</span><div class="journey-incoming"><div class="journey-bot-label"><span class="journey-logo"></span> MERCURA · НОВАЯ ЗАЯВКА</div><dl><div><dt>Имя</dt><dd>Александр</dd></div><div><dt>Проект</dt><dd>Сайт для бизнеса</dd></div><div><dt>Контакт</dt><dd>@alexander</dd></div></dl><p>Хочу рассказать о компании<br>и получать заявки с сайта.</p><span class="journey-message-time">9:41</span></div><div class="journey-read"><span>✓✓</span> Заявка получена</div><div class="journey-reply"><p>Александр, здравствуйте!<br>Заявку увидел. Давайте обсудим ваш проект.</p><span>9:42 <b>✓✓</b></span></div><div class="journey-typing"><i></i><i></i><i></i><span>Семен печатает</span></div></div>
+            <div class="journey-chat-input"><span>Сообщение…</span><span>⌁ &nbsp;➤</span></div>
+            
+          </div>
         </div>
-        <p class="lead" style="max-width:42ch;margin:0">Каждый проект показывает свой тип сайта: от тёплого лендинга до витрины с 3D. Нажмите на карточку, чтобы открыть рабочий демо-сайт.</p>
       </div>
-
-      <div class="works">
-        <a class="work reveal" href="nordbrew.html" aria-label="Открыть демо-сайт Nord Brew">
-          <div class="shot m1" aria-hidden="true">
-            <div class="bar"><i></i><i></i><i></i><u>nordbrew.coffee</u></div>
-            <div class="scene">
-              <nav><b>NORD·BREW</b><span>Каталог</span><span>Доставка</span><span>О нас</span><i></i></nav>
-              <svg class="bean" style="right:4%;top:46%;width:4.8cqw" viewBox="0 0 40 28"><ellipse cx="20" cy="14" rx="18" ry="12" fill="#5b3220"/><path d="M5 15c8-6 22 4 30-3" stroke="#2a140b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-              <svg class="bean" style="right:5%;top:15%;width:4.4cqw" viewBox="0 0 40 28"><ellipse cx="20" cy="14" rx="18" ry="12" fill="#6a3a24"/><path d="M5 15c8-6 22 4 30-3" stroke="#2a140b" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-              <svg class="bag" viewBox="0 0 120 160">
-                <defs>
-                  <linearGradient id="kraft" x1="0" x2="1"><stop offset="0" stop-color="#a87a4a"/><stop offset=".35" stop-color="#d4a876"/><stop offset=".7" stop-color="#c49260"/><stop offset="1" stop-color="#8f6439"/></linearGradient>
-                </defs>
-                <ellipse cx="60" cy="154" rx="46" ry="5" fill="#000" opacity=".45"/>
-                <path d="M18 26 L102 26 L108 150 Q60 156 12 150 Z" fill="url(#kraft)"/>
-                <rect x="16" y="12" width="88" height="16" rx="2" fill="#b7865a"/>
-                <path d="M22 16h76M22 20h76M22 24h76" stroke="#9a6e44" stroke-width=".8"/>
-                <path d="M30 28 L26 148 M90 28 L94 148" stroke="#00000018" stroke-width="2"/>
-                <rect x="28" y="56" width="64" height="66" rx="4" fill="#1a0f0a"/>
-                <text x="60" y="74" font-size="7.4" text-anchor="middle" fill="#ffcf8f" font-family="Unbounded,sans-serif" font-weight="700" letter-spacing="1">NORD·BREW</text>
-                <ellipse cx="60" cy="90" rx="9" ry="6" fill="#e7a35a"/><path d="M52 91c4-3 12 2 16-1" stroke="#1a0f0a" stroke-width="1.4" fill="none"/>
-                <text x="60" y="108" font-size="5.6" text-anchor="middle" fill="#f3dcc2" font-family="Manrope,sans-serif" font-weight="700">ЭФИОПИЯ</text>
-                <text x="60" y="116" font-size="4.6" text-anchor="middle" fill="#f3dcc299" font-family="Manrope,sans-serif">свежая обжарка · 250 г</text>
-                <circle cx="60" cy="42" r="5" fill="#9a6e44"/><circle cx="60" cy="42" r="2.2" fill="#7a5232"/>
-              </svg>
-              <div class="copy">
-                <small>доставка по городу · 2 часа</small>
-                <div class="t">Свежий кофе<br><em>с доставкой домой</em></div>
-                <div class="row"><span class="k">Заказать доставку →</span><span class="k2">Каталог</span></div>
-                <div class="perks"><span>Обжарка за 48 ч</span><span>Бесплатно от 1 500 ₽</span></div>
-              </div>
-              <div class="track">
-                <div class="tt"><b>Курьер в пути</b><span>≈ 25 мин</span></div>
-                <div class="route">
-                  <svg class="ic" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/></svg>
-                  <div class="line"><i></i></div>
-                  <svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="work-body">
-            <div class="work-top"><h3>Nord Brew</h3><span class="pill"><b></b>демо · живой сайт</span></div>
-            <p>Лендинг доставки кофе: каталог с фильтрами, корзина, проверка времени доставки и подписка.</p>
-            <div class="chips"><span>Лендинг</span><span>Корзина</span><span>Подписка</span></div>
-          <span class="open">Открыть сайт <i>→</i></span>
-          </div>
-        </a>
-
-        <a class="work reveal" href="formstore.html" aria-label="Открыть демо-сайт Form Store">
-          <div class="shot m2" aria-hidden="true">
-            <div class="bar" style="background:#d9dbe6"><i style="background:#0002"></i><i style="background:#0002"></i><i style="background:#0002"></i><u style="color:#0008">form-store.ru</u></div>
-            <div class="scene">
-              <nav><b>FORM</b><span>Новинки</span><span>Женское</span><span>Мужское</span><span class="sr">Поиск</span><span class="cart"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><em>2</em></span></nav>
-              <div class="grid">
-                <div class="bn">
-                  <small>FW / 26</small>
-                  <div class="h">NEW<br>DROP</div>
-                  <span class="sale">−30% неделю</span>
-                  <svg viewBox="0 0 100 100"><path d="M40 22 Q50 6 60 22 L72 28 L86 70 L76 73 L71 50 L71 90 L29 90 L29 50 L24 73 L14 70 L28 28 Z" fill="#111"/><path d="M40 22 Q50 34 60 22" fill="none" stroke="#333" stroke-width="2"/><rect x="38" y="62" width="24" height="12" rx="3" fill="#222"/><path d="M46 28v12M54 28v12" stroke="#ddd" stroke-width="1.4"/><text x="50" y="54" font-size="7" text-anchor="middle" fill="#b48cff" font-family="Unbounded,sans-serif" font-weight="700">FORM</text></svg>
-                </div>
-                <div class="pc hot"><div class="pimg" style="background:linear-gradient(135deg,#ffe3c2,#ffc1d9)"><svg viewBox="0 0 100 100"><path d="M30 20 L42 15 Q50 23 58 15 L70 20 L86 36 L76 45 L70 40 L70 86 L30 86 L30 40 L24 45 L14 36 Z" fill="#fff"/><path d="M42 15 Q50 23 58 15" fill="none" stroke="#e5e5e5" stroke-width="2"/></svg></div><span class="lk">♥</span><div class="nm">Футболка Base</div><div class="pr">2 490 ₽</div></div>
-                <div class="pc"><div class="pimg" style="background:linear-gradient(135deg,#c9f6ff,#d8c8ff)"><svg viewBox="0 0 100 100"><path d="M20 62 Q22 30 50 28 Q78 30 80 62 Z" fill="#1d1d1d"/><path d="M16 62 Q50 72 92 60 L90 66 Q50 78 16 68 Z" fill="#333"/><circle cx="50" cy="28" r="2.5" fill="#333"/></svg></div><span class="lk">♡</span><div class="nm">Кепка Core</div><div class="pr">1 790 ₽</div></div>
-                <div class="pc"><div class="pimg" style="background:linear-gradient(135deg,#d6ffe9,#c9f6ff)"><svg viewBox="0 0 100 100"><path d="M10 64 Q12 50 25 48 L40 40 Q48 38 52 46 Q60 52 75 54 Q90 56 90 66 L90 70 L10 70 Z" fill="#fff"/><path d="M8 70 H92 V76 Q50 80 8 76 Z" fill="#111"/><path d="M36 46 l6 6 M42 43 l6 6 M48 46 l5 5" stroke="#bbb" stroke-width="1.6"/><path d="M58 56 Q72 52 86 62" fill="none" stroke="#5b3df5" stroke-width="3"/></svg></div><span class="lk">♡</span><div class="nm">Кеды Run</div><div class="pr">6 990 ₽</div></div>
-                <div class="pc"><div class="pimg" style="background:linear-gradient(135deg,#efe1ff,#ffd6ea)"><svg viewBox="0 0 100 100"><path d="M30 20 L42 15 Q50 23 58 15 L70 20 L86 36 L76 45 L70 40 L70 86 L30 86 L30 40 L24 45 L14 36 Z" fill="#5b3df5"/><path d="M42 15 Q50 23 58 15" fill="none" stroke="#4630c8" stroke-width="2"/></svg></div><span class="lk">♡</span><div class="nm">Лонгслив</div><div class="pr">3 290 ₽</div></div>
-              </div>
-              <div class="toast"><i></i>Добавлено в корзину</div>
-            </div>
-          </div>
-          <div class="work-body">
-            <div class="work-top"><h3>Form Store</h3><span class="pill"><b></b>демо · живой сайт</span></div>
-            <p>Магазин одежды: поиск, фильтры по категории и цвету, быстрый просмотр, корзина с промокодом.</p>
-            <div class="chips"><span>E-commerce</span><span>Фильтры</span><span>Промокоды</span></div>
-          <span class="open">Открыть сайт <i>→</i></span>
-          </div>
-        </a>
-
-        <a class="work reveal" href="aeroone.html" aria-label="Открыть демо-сайт Aero One">
-          <div class="shot m3" aria-hidden="true">
-            <div class="bar"><i></i><i></i><i></i><u>aero-one.tech</u></div>
-            <div class="scene">
-              <canvas id="mini"></canvas>
-              <nav><b>AERO</b><span>Звук</span><span>Дизайн</span><em>Предзаказ</em></nav>
-              <div class="copy"><small>AERO ONE</small><div class="h">Звук<br>без границ</div><div class="specs"><span>ANC</span><span>40 ч</span><span>Hi-Res</span></div></div>
-              <div class="sw"><i style="background:#1b1b26"></i><i style="background:#cfd3e0"></i><i style="background:linear-gradient(135deg,#b48cff,#ff8ad8)"></i></div>
-            </div>
-          </div>
-          <div class="work-body">
-            <div class="work-top"><h3>Aero One</h3><span class="pill"><b></b>демо · живой сайт</span></div>
-            <p>Промо гаджета: 3D-модель вращается при прокрутке и меняет цвет, живой визуализатор звука, предзаказ.</p>
-            <div class="chips"><span>3D / WebGL</span><span>Промо</span><span>Предзаказ</span></div>
-          <span class="open">Открыть сайт <i>→</i></span>
-          </div>
-        </a>
-      </div>
-      <p class="note">// бренды вымышленные, сайты рабочие: нажмите на карточку и попробуйте</p>
+      <noscript><p>Клиент оставляет заявку на сайте. Семен получает её в Telegram и отвечает лично.</p></noscript>
     </section>
 
-    <section id="mobile">
-      <div class="pd">
-        <div>
-          <p class="eyebrow">На телефоне</p>
-          <h2>Откройте сайт<br><span class="irid">прямо на iPhone</span></h2>
-          <p class="lead">Больше половины клиентов заходят с телефона. Нажмите на экран и посмотрите, как этот сайт открывается в Safari на iPhone 17 Pro Max.</p>
-          <ul class="pd-list">
-            <li><i>01</i><div><b>Нажмите на уведомление</b>Телефон откроет ссылку в браузере.</div></li>
-            <li><i>02</i><div><b>Дождитесь загрузки</b>Фирменный экран загрузки вместо белой страницы.</div></li>
-            <li><i>03</i><div><b>Листайте сайт</b>Мобильная версия прокручивается прямо в телефоне.</div></li>
-          </ul>
-        </div>
-        <div class="ip-wrap">
-          <div class="ip" id="iphone" role="button" tabindex="0" data-state="idle" aria-label="iPhone 17 Pro Max: нажмите, чтобы открыть сайт Mercura в Safari">
-            <span class="btnL"></span><span class="btnR"></span><span class="btnR cam"></span>
-            <span class="ip-scr">
-              <span class="ip-island"></span>
-              <span class="ip-status"><span class="ip-clock">9:41</span><span class="ic"><svg class="sb-sig" viewBox="0 0 18 12" shape-rendering="geometricPrecision"><rect x="0" y="7.5" width="3.2" height="4.5" rx="1"/><rect x="4.8" y="5" width="3.2" height="7" rx="1"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx="1"/><rect x="14.4" y="0" width="3.2" height="12" rx="1"/></svg><svg class="sb-wifi" viewBox="0 0 17 12" shape-rendering="geometricPrecision"><path d="M8.50 11.60L5.91 9.10A3.6 3.6 0 0 1 11.09 9.10Z"/><path d="M2.96 6.25A7.7 7.7 0 0 1 14.04 6.25L12.31 7.92A5.3 5.3 0 0 0 4.69 7.92Z"/><path d="M0.16 3.54A11.6 11.6 0 0 1 16.84 3.54L15.26 5.07A9.4 9.4 0 0 0 1.74 5.07Z"/></svg><svg class="sb-bat" viewBox="0 0 27 13" shape-rendering="geometricPrecision"><rect x=".6" y=".6" width="22.8" height="11.8" rx="3.6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.3" y="2.3" width="17" height="8.4" rx="2.2" fill="#fff"/><path d="M25 4.4v4.2a2.3 2.3 0 0 0 0-4.2z" fill="#fff" fill-opacity=".45"/></svg></span></span>
-
-              <span class="ip-lock">
-                <span class="date" id="ipDate">вторник, 13 октября</span>
-                <span class="time ip-clock">9:41</span>
-                <span class="ip-note">
-                  <span class="app"><i></i></span>
-                  <span class="tx"><b>Mercura <span>сейчас</span></b>Ваш сайт готов. Нажмите, чтобы открыть mercura.studio</span>
-                </span>
-                <span class="ip-hint">нажмите на экран</span>
-              </span>
-
-              <span class="ip-view">
-                <span class="ip-load"><span class="ip-glow"></span><span class="ip-ring"></span><span class="ip-word irid">MERCURA</span><span class="ip-pct" id="ipPct">0%</span></span>
-                <span class="ip-page" id="ipPage"><span class="ms" style="display:block">
-                  <span class="ms-nav"><button type="button" class="lg" data-act="top" aria-label="Наверх"><i></i>MERCURA</button><button type="button" class="bg" data-act="menu" aria-label="Открыть меню"></button></span>
-                  <span class="ms-hero">
-                    <canvas class="ms-orb" id="phoneLogo"></canvas>
-                    <span class="ms-pill"><b></b>Принимаю заказы</span>
-                    <span class="xh4">Сайты, которые <span class="irid">текут как ртуть</span> и продают</span>
-                    <span class="xp">Лендинги, магазины и 3D-сайты с живой анимацией. Удобно и на компьютере, и на телефоне.</span>
-                    <span class="ms-btns ms-static"><span class="ba">Узнать стоимость →</span><span class="bb">Смотреть работы</span></span>
-                  </span>
-                  <span class="ms-sec" id="msWhy" style="display:block">
-                    <span class="ms-eb">Зачем бизнесу сайт<span class="qm">?</span></span>
-                    <span class="xh5">Красивый сайт работает на вас</span>
-                    <span class="ms-ben">
-                      <span class="xdiv"><i style="background:var(--i1)"></i>Работает без выходных</span>
-                      <span class="xdiv"><i style="background:var(--i2)"></i>Внушает доверие</span>
-                      <span class="xdiv"><i style="background:var(--i3)"></i>Выделяет среди конкурентов</span>
-                      <span class="xdiv"><i style="background:var(--i4)"></i>Удобен с любого устройства</span>
-                      <span class="xdiv"><i style="background:var(--ok)"></i>Продаёт за вас</span>
-                    </span>
-                  </span>
-                  <span class="ms-cta" id="msCta" style="display:block">
-                    <span class="xh5">Обсудим ваш проект?</span>
-                    <span class="xp" style="margin-top:0">Напишите в Telegram, расскажите о проекте, и я назову цену.</span>
-                    <span class="ms-btns"><a class="ba" href="https://t.me/mercura_manager" target="_blank" rel="noopener">Написать в Telegram</a><button type="button" class="bb" data-act="copytg">Скопировать @mercura_manager</button></span>
-                  </span>
-                  <span class="ms-foot" style="display:block">© 2026 MERCURA · liquid web studio</span>
-                </span></span>
-              </span>
-
-              <span class="ip-menu" id="ipMenu">
-                <button type="button" class="x" data-act="menu" aria-label="Закрыть меню">✕</button>
-                <button type="button" data-act="top">Главная</button>
-                <button type="button" data-act="why">Зачем бизнесу сайт</button>
-                <button type="button" data-act="works">Работы</button>
-                <button type="button" data-act="price">Узнать стоимость</button>
-                <a href="https://t.me/mercura_manager" target="_blank" rel="noopener">Telegram ↗</a>
-              </span>
-              <span class="ip-toast" id="ipToast"></span>
-              <span class="ip-safari">
-                <span class="ip-url"><button type="button" class="ub" data-act="text" aria-label="Размер текста"><small>аА</small></button><span class="mid"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>mercura.studio</span><button type="button" class="ub" data-act="reload" aria-label="Обновить страницу"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button><span class="ip-prog" id="ipProg"></span></span>
-                <span class="ip-tools">
-                  <button type="button" data-act="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-                  <button type="button" data-act="fwd" aria-label="Вперёд" disabled><svg viewBox="0 0 24 24" class="off"><path d="M9 5l7 7-7 7"/></svg></button>
-                  <button type="button" data-act="share" aria-label="Поделиться"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 11v9h14v-9"/></svg></button>
-                  <button type="button" data-act="bm" aria-label="Закладки"><svg viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H3zM21 5h-7a2 2 0 0 0-2 2v13a3 3 0 0 1 3-3h6z"/></svg></button>
-                  <button type="button" data-act="tabs" aria-label="Вкладки"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg></button>
-                </span>
-              </span>
-              <span class="ip-homebar"></span>
-            </span>
-          </div>
-          <button class="ip-again" id="ipAgain" type="button" hidden>↻ Открыть заново</button>
-        </div>
-      </div>
-    </section>
 
     <section id="about">
       <p class="eyebrow">Обо мне</p>
       <div class="about">
         <div class="about-txt">
-          <h2>Привет, я <span class="irid">Семён</span></h2>
-          <p class="lead" style="margin-bottom:22px">Делаю сайты около двух лет и живу в Москве.</p>
-          <p>Больше всего люблю <b>копаться в коде</b>: разбираться, как устроена каждая деталь, и доводить её до идеала. Поэтому мои сайты не собраны из шаблона, а сделаны так, как задумано: с живой анимацией и вниманием к мелочам.</p>
-          <p>Вы общаетесь <b>напрямую со мной</b>, от первого сообщения до запуска. Без менеджеров и испорченного телефона.</p>
+          <h2>Ваш проект.<br><span class="quiet">Моя ответственность.</span></h2>
+          <p class="lead" style="margin-bottom:22px">Я Семен. Делаю сайты около двух лет, живу в Москве и веду каждый проект лично.</p>
+          <p>Проектирую страницы, разрабатываю интерфейс и публикую готовый сайт.</p>
+          <p>Обсуждаем задачу <b>напрямую</b>.</p>
           <div class="facts"><span><i></i>Москва</span><span><i></i>≈ 2 года в разработке</span><span><i></i>Работаю лично</span></div>
-          <a class="btn prime" href="https://t.me/mercura_manager" target="_blank" rel="noopener">Написать Семёну в Telegram →</a>
+          <a class="btn prime" href="https://t.me/mercura_manager" target="_blank" rel="noopener">Написать Семену в Telegram</a>
         </div>
         <div class="sheet-wrap">
-          <button class="replay" type="button" id="sigReplay">↻ Подписать ещё раз</button>
           <div class="sheet" id="sheet">
             <div class="sh-top"><span class="sh-brand"><i></i>MERCURA</span><span class="sh-no">№ 0001 · Москва</span></div>
             <div class="sh-title">Договор на разработку сайта</div>
-            <div class="sh-row"><span>Исполнитель</span><b>Семён, веб-разработчик</b></div>
+            <div class="sh-row"><span>Исполнитель</span><b>Семен, веб-разработчик</b></div>
             <div class="sh-row"><span>Заказчик</span><em>ваша компания</em></div>
             <div class="sh-row"><span>Предмет</span><b>Уникальный сайт под ключ</b></div>
             <div class="sh-row"><span>Условия</span><b>Работаю лично, от брифа до запуска</b></div>
             <div class="sh-sign">
               <span class="lbl">Подпись исполнителя</span>
               <div class="sig-box">
-                <svg viewBox="0 0 640 240" aria-label="Подпись Семёна">
+                <svg viewBox="0 0 640 240" aria-label="Подпись Семена">
                   <g transform="translate(40 0) skewX(-18)">
                     <g class="sig-ink" id="sigInk">
                       <path id="sigMain" d="M 236 72 C 160 30, 46 60, 48 126 C 50 182, 150 196, 206 152 C 222 138, 232 100, 242 58 C 236 96, 228 128, 226 150 C 229 116, 231.8 108, 233.2 114 C 234.4 124, 235.1 148, 239 147 C 242 127, 244.8 119, 246.2 125 C 247.4 135, 248.1 148, 252 147 C 255 122, 257.9 114, 259.1 120 C 260.4 130, 261.1 148, 265 147 C 268 131, 270.9 123, 272.1 129 C 273.4 139, 274.1 148, 278 147 C 281 125, 283.9 117, 285.1 123 C 286.4 133, 287.1 148, 291 147 C 294 133, 296.9 125, 298.1 131 C 299.4 141, 300.1 148, 304 147 C 307 128, 309.9 120, 311.1 126 C 312.4 136, 313.1 148, 317 147 C 320 135, 323.8 127, 325.2 133 C 326.8 143, 327.5 148, 332 147 C 335 131, 338.8 123, 340.2 129 C 341.8 139, 342.5 148, 347 147 C 357 140, 369 110, 381 96 C 387 84, 377 120, 387 146 C 407 150, 457 146, 628 132" stroke-width="1.5" transform="translate(-.6 .6)"/>
@@ -959,100 +710,46 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding-block:28px}
       </div>
     </section>
 
-    <section id="services">
-      <p class="eyebrow">Услуги</p>
-      <h2>Что я могу<br>сделать для вас</h2>
-      <div class="svc">
-        <div class="svc-list">
-          <div class="svc-item"><h3>Лендинг</h3><p>Одна страница, которая объясняет продукт и собирает заявки.</p></div>
-          <div class="svc-item"><h3>Сайт-визитка / корпоративный</h3><p>Несколько страниц: о компании, услуги, кейсы, контакты. Удобно редактировать самому.</p></div>
-          <div class="svc-item"><h3>Интернет-магазин</h3><p>Каталог, фильтры, корзина, оплата и уведомления о заказах.</p></div>
-          <div class="svc-item"><h3>3D / WebGL-сайт</h3><p>Интерактивные 3D-сцены и шейдеры, как кольцо наверху этой страницы.</p></div>
-          <div class="svc-item"><h3>Адаптация под компьютер и телефон</h3><p>Сайт удобно открывается и выглядит аккуратно на компьютере, ноутбуке, планшете и смартфоне. Могу адаптировать и ваш готовый сайт.</p></div>
-          <div class="svc-item"><h3>Поддержка</h3><p>Правки, обновления, хостинг и контроль скорости после запуска.</p></div>
-        </div>
-
-        <div class="calc">
-          <h3>Сколько стоит ваш сайт?</h3>
-          <p class="sub">Каждый проект считаю индивидуально: цена зависит от задачи, объёма и сроков. Напишите мне в Telegram, расскажите о проекте, и я назову точную стоимость.</p>
-          <ul class="promise">
-            <li>Оценка бесплатно</li>
-            <li>Отвечаю лично, без менеджеров</li>
-            <li>Предложу вариант под ваш бюджет</li>
-          </ul>
-          <a class="btn prime" href="https://t.me/mercura_manager" target="_blank" rel="noopener">Узнать цену в Telegram →</a>
-          <a class="btn ghost" href="#contact" style="margin-top:10px;width:100%;justify-content:center">Оставить заявку</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
+    <section id="services"><div class="section-heading"><div><p class="eyebrow">Что можно сделать вместе</p><h2>Выберите <span class="quiet">формат.</span></h2></div><p>Выберите формат и посмотрите состав работы.</p></div><div class="service-editorial"><details class="service-detail" open><summary><span class="service-name">Лендинг</span><span class="service-thesis">Одна задача. Один понятный маршрут.</span><span class="service-toggle" aria-hidden="true">+</span></summary><div class="service-expanded"><p>Для услуги, продукта, события или запуска нового направления.</p><div><ul><li>Структура и последовательность блоков</li><li>Дизайн первого экрана и ключевых секций</li><li>Форма заявки и мобильная версия</li></ul><button class="text-action" data-select-type="Лендинг">Обсудить лендинг</button></div></div></details><details class="service-detail" ><summary><span class="service-name">Корпоративный сайт</span><span class="service-thesis">Бизнес, который легко понять.</span><span class="service-toggle" aria-hidden="true">+</span></summary><div class="service-expanded"><p>Когда нужно подробно представить компанию, направления и работы.</p><div><ul><li>Карта страниц и навигация</li><li>Страницы услуг, кейсов и контактов</li><li>Адаптивная система повторяемых блоков</li></ul><button class="text-action" data-select-type="Корпоративный сайт">Обсудить корпоративный сайт</button></div></div></details><details class="service-detail" ><summary><span class="service-name">Интернет-магазин</span><span class="service-thesis">Выбор, который приводит к покупке.</span><span class="service-toggle" aria-hidden="true">+</span></summary><div class="service-expanded"><p>Для каталога с категориями, карточками товаров и корзиной.</p><div><ul><li>Каталог, фильтры и поиск</li><li>Карточка товара и сценарий корзины</li><li>Состав интеграций согласовывается отдельно</li></ul><button class="text-action" data-select-type="Интернет-магазин">Обсудить интернет-магазин</button></div></div></details><details class="service-detail" ><summary><span class="service-name">3D и интерактив</span><span class="service-thesis">Впечатление с собственной физикой.</span><span class="service-toggle" aria-hidden="true">+</span></summary><div class="service-expanded"><p>Для бренда или продукта, которому нужен выразительный визуальный образ.</p><div><ul><li>3D-сцена или интерактивный элемент</li><li>Реакция на курсор, касание и прокрутку</li><li>Облегчённый сценарий для слабых устройств</li></ul><button class="text-action" data-select-type="3D / WebGL-сайт">Обсудить 3d и интерактив</button></div></div></details><details class="service-detail" ><summary><span class="service-name">Адаптация и доработка</span><span class="service-thesis">Хорошая основа. Более точная реализация.</span><span class="service-toggle" aria-hidden="true">+</span></summary><div class="service-expanded"><p>Для существующего сайта, которому нужны удобство и аккуратность.</p><div><ul><li>Разбор текущих экранов</li><li>Доработка мобильной версии и навигации</li><li>Исправление конкретных проблем</li></ul><button class="text-action" data-select-type="Пока не знаю">Обсудить адаптация и доработка</button></div></div></details><details class="service-detail" ><summary><span class="service-name">Поддержка</span><span class="service-thesis">Проект продолжает жить после запуска.</span><span class="service-toggle" aria-hidden="true">+</span></summary><div class="service-expanded"><p>Для обновлений контента, развития функций и плановых доработок.</p><div><ul><li>Согласованный список изменений</li><li>Развитие существующих страниц</li><li>Объём и условия поддержки — отдельно</li></ul><button class="text-action" data-select-type="Пока не знаю">Обсудить поддержка</button></div></div></details></div><div class="scope-note"><span>В основе любого проекта</span><p>Дизайн для компьютера и телефона, понятная навигация и проверка основных сценариев.</p></div></section>
+<section id="process">
       <p class="eyebrow">Процесс</p>
       <h2>Пять шагов от идеи до запуска</h2>
       <div class="steps">
-        <div class="step reveal"><div class="n">01</div><h3>Бриф</h3><p>Созваниваемся на 20 минут, фиксирую цели, примеры и бюджет.</p></div>
-        <div class="step reveal"><div class="n">02</div><h3>Прототип</h3><p>Структура страниц и тексты. Видно, как сайт будет вести клиента к заявке.</p></div>
-        <div class="step reveal"><div class="n">03</div><h3>Дизайн</h3><p>Уникальный стиль под ваш бренд, без шаблонов. Две правки включены.</p></div>
-        <div class="step reveal"><div class="n">04</div><h3>Разработка</h3><p>Код, анимации, адаптив. Показываю промежуточную версию по ссылке.</p></div>
-        <div class="step reveal"><div class="n">05</div><h3>Запуск</h3><p>Домен, хостинг, аналитика. Сайт готов принимать клиентов.</p></div>
+        <div class="step reveal"><div class="n">01</div><h3>Бриф</h3><p>Обсуждаем бизнес, аудиторию и ограничения.</p><div class="process-output"><span>На выходе</span><h4>Краткий бриф</h4><p>Цели, материалы и критерии готовности.</p></div></div>
+        <div class="step reveal"><div class="n">02</div><h3>Прототип</h3><p>Определяем страницы и маршрут к заявке.</p><div class="process-output"><span>На выходе</span><h4>Структура и прототип</h4><p>Карта страниц и прототип основных экранов.</p></div></div>
+        <div class="step reveal"><div class="n">03</div><h3>Дизайн</h3><p>Согласуем стиль и экраны. Две правки включены.</p><div class="process-output"><span>На выходе</span><h4>Согласованный дизайн</h4><p>Макеты для компьютера и телефона.</p></div></div>
+        <div class="step reveal"><div class="n">04</div><h3>Разработка</h3><p>Собираю интерфейс и подключаю согласованные функции.</p><div class="process-output"><span>На выходе</span><h4>Рабочая версия</h4><p>Рабочий сайт по ссылке для проверки.</p></div></div>
+        <div class="step reveal"><div class="n">05</div><h3>Запуск</h3><p>Публикую сайт и передаю доступы.</p><div class="process-output"><span>На выходе</span><h4>Переданный проект</h4><p>Готовый проект и инструкции по работе.</p></div></div>
       </div>
     </section>
 
-    <section id="why">
-      <p class="eyebrow">Почему я</p>
-      <h2>Технологии, которые<br>видно и чувствуется</h2>
-      <div class="why">
-        <div class="card reveal">
-          <div class="loadviz" aria-hidden="true">
-            <div><span>HTML и стили</span><i style="--d:0s"></i></div>
-            <div><span>Шрифты</span><i style="--d:.35s"></i></div>
-            <div><span>Картинки</span><i style="--d:.7s"></i></div>
-            <div><span>Анимация</span><i style="--d:1.05s"></i></div>
-          </div>
-          <h3>Быстро грузится</h3>
-          <p>Оптимизирую картинки, шрифты и код. Быстрый сайт выше в поиске и теряет меньше клиентов.</p>
-        </div>
-        <div class="card reveal">
-<div class="code"><span class="c1">const</span> site = <span class="c2">mercura</span>.build({
-  design: <span class="c3">"уникальный"</span>,
-  motion: <span class="c3">"webgl"</span>,
-  goal:   <span class="c3">"заявки"</span>
-}) <span class="c4">// → ✓ deployed</span></div>
-          <h3>Чистый код</h3>
-          <p>Пишу вручную, без тяжёлых конструкторов. Сайт не тормозит и легко дорабатывается.</p>
-        </div>
-        <div class="card reveal">
-          <div class="devices" aria-hidden="true"><i></i><i></i><i></i></div>
-          <h3>И на компьютере, и на телефоне</h3>
-          <p>Каждый сайт адаптирую под компьютер и телефон и проверяю на разных экранах. Больше половины ваших клиентов придут именно с телефона.</p>
-        </div>
-      </div>
-    </section>
+    
 
-    <section id="contact">
+    <section id="faq"><div class="faq-heading"><p class="eyebrow">Перед первым сообщением</p><h2>Главное <span class="quiet">до старта.</span></h2><a href="https://t.me/mercura_manager" target="_blank" rel="noopener" class="text-action">Задать свой вопрос</a></div><div class="main-faq"><details><summary>Сколько будет стоить мой сайт?<span aria-hidden="true">+</span></summary><p>Стоимость считаю после обсуждения задачи: важны число страниц, функции, готовность материалов и интеграции. Сначала согласуем состав, затем цену.</p></details><details><summary>Можно начать без готового технического задания?<span aria-hidden="true">+</span></summary><p>Да. Расскажите о бизнесе, аудитории и желаемом результате. На первом этапе помогу собрать структуру задачи и определить, что действительно нужно.</p></details><details><summary>Как проходят оплата и согласования?<span aria-hidden="true">+</span></summary><p>Предоплата — 25%, остальная часть после запуска. До начала фиксируем состав работы и условия. Дизайн и промежуточную рабочую версию показываю по ходу проекта.</p></details><details><summary>Что понадобится от меня?<span aria-hidden="true">+</span></summary><p>Описание бизнеса, примеры понравившихся сайтов, материалы о продуктах или услугах. Если тексты, фотографии или фирменный стиль ещё не готовы — обсудим, с чего начать.</p></details><details><summary>Что происходит после запуска?<span aria-hidden="true">+</span></summary><p>Передаю доступы и объясняю, как пользоваться проектом. Обновления, поддержка и дальнейшее развитие можно согласовать отдельно.</p></details><details><summary>Можно доработать существующий сайт?<span aria-hidden="true">+</span></summary><p>Да. Начнём с конкретной проблемы: мобильная версия, неудобная навигация, оформление или отдельная функция. После просмотра исходников определим подходящий объём изменений.</p></details></div></section>
+<section id="contact">
       <p class="eyebrow">Контакт</p>
-      <h2>Давайте сделаем сайт,<br><span class="irid">который захотят показать</span></h2>
+      <h2>Обсудим <span class="quiet">ваш сайт?</span></h2><p class="contact-intro">Опишите задачу и оставьте удобный контакт.</p>
       <div class="contact">
         <div class="big-cta">
           <h2 style="font-size:clamp(22px,2.6vw,30px)">Напишите мне в Telegram</h2>
           <div class="handle-k">Telegram</div>
           <div class="handle"><code id="tg">@mercura_manager</code><button class="btn ghost sm" type="button" data-copy="tg">Копировать</button></div>
-          <a class="btn prime" href="https://t.me/mercura_manager" target="_blank" rel="noopener" style="margin-top:18px">Открыть Telegram →</a>
+          <a class="btn prime" href="https://t.me/mercura_manager" target="_blank" rel="noopener" style="margin-top:18px">Открыть Telegram</a>
           <ul class="promise">
             <li>Отвечаю лично, без менеджеров</li>
             <li>Бесплатная консультация и оценка проекта</li>
             <li>Предоплата 25%, остальное после запуска</li>
           </ul>
         </div>
-        <form id="brief" novalidate>
-          <label for="fName"><span>Имя <span class="req">*</span></span><input id="fName" type="text" autocomplete="name" placeholder="Анна"></label>
+        <form id="brief" novalidate><div class="brief-title"><h3>Коротко о вашем проекте</h3></div>
+          <label for="fName"><span>Имя <span class="req">*</span></span><input id="fName" maxlength="80" type="text" autocomplete="name" placeholder="Анна"></label>
           <div class="row2">
             <label for="fPhone">Телефон<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 123-45-67" maxlength="18"></label>
-            <label for="fContact">Telegram<input id="fContact" type="text" placeholder="@username"></label>
+            <label for="fContact">Telegram<input id="fContact" maxlength="33" type="text" placeholder="@username"></label>
           </div>
           <p class="hint-f"><span class="req">*</span> Укажите телефон или Telegram, можно оба</p>
           <label for="fType"><span>Что нужно <span class="req">*</span></span><select id="fType"><option value="" selected disabled>Выберите тип сайта</option><option>Лендинг</option><option>Корпоративный сайт</option><option>Интернет-магазин</option><option>3D / WebGL-сайт</option><option>Пока не знаю</option></select></label>
-          <label for="fMsg"><span>О проекте <span class="req">*</span></span><textarea id="fMsg" placeholder="Чем занимаетесь, какие сайты нравятся, к какому сроку нужно"></textarea></label>
+          <label for="fMsg"><span>О проекте <span class="req">*</span></span><textarea id="fMsg" maxlength="2000" placeholder="Чем занимаетесь, какие сайты нравятся, к какому сроку нужно"></textarea></label>
           <label class="consent" for="fOk"><input id="fOk" type="checkbox"><span>Я согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> <span class="req">*</span></span></label>
           <input id="fWeb" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button class="btn prime" type="submit" style="justify-content:center">Отправить заявку</button>
@@ -1067,9 +764,7 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding-block:28px}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6l3.3-15.5c.2-.9-.6-1.5-1.3-1.3zM9.6 14.3l-.5 4.1-1.4-4.6 10-6.4z"/></svg>
   <span>Написать в Telegram</span>
 </a>
-<footer>
-  <div class="wrap foot"><span>© 2026 MERCURA · liquid web studio</span><a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a><span>сделано вручную · WebGL · GLSL</span></div>
-</footer>
+<footer class="detail-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="#top"><i></i>MERCURA</a><p>Независимая веб-студия.<br>Дизайн и разработка сайтов.</p></div><div class="footer-links"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#faq">Вопросы</a></div><div class="footer-links"><a href="https://t.me/mercura_manager" target="_blank" rel="noopener">@mercura_manager</a><a href="privacy.html" target="_blank" rel="noopener">Конфиденциальность</a><a href="#top">Вернуться наверх</a></div></div><div class="footer-word" aria-hidden="true">MERCURA</div><div class="foot"><span>© 2026 Mercura</span><span>Москва · работаю лично</span><span>Дизайн · разработка · запуск</span></div></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1210,15 +905,15 @@ document.addEventListener('click',e=>{if(!window.__goal)return;const a=e.target.
 (function(){
   const sheet=document.getElementById('sheet');if(!sheet)return;
   const main=[...document.querySelectorAll('#sigInk path')].slice(0,3),under=document.getElementById('sigUnder');
-  const ref=document.getElementById('sigMain'),pen=document.getElementById('pen'),stamp=document.getElementById('stamp'),replay=document.getElementById('sigReplay');
+  const ref=document.getElementById('sigMain'),pen=document.getElementById('pen'),stamp=document.getElementById('stamp');
   const L=ref.getTotalLength(),LU=under.getTotalLength(),K=Math.tan(-18*Math.PI/180),TX=40;
   const months=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   const d=new Date();document.getElementById('sigDate').textContent=`«${d.getDate()}» ${months[d.getMonth()]} ${d.getFullYear()} г.`;
   const setK=k=>main.forEach(p=>{p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-k);});
   const setU=k=>{under.style.strokeDasharray=LU;under.style.strokeDashoffset=LU*(1-k);};
   const place=(x,y,lift)=>pen.setAttribute('transform',`translate(${x+TX+K*y} ${y-lift})`);
-  function reset(){setK(0);setU(0);stamp.classList.remove('on');pen.style.opacity=0;replay.classList.remove('on');}
-  function finish(){setK(1);setU(1);stamp.classList.add('on');replay.classList.add('on');}
+  function reset(){setK(0);setU(0);stamp.classList.remove('on');pen.style.opacity=0;}
+  function finish(){setK(1);setU(1);stamp.classList.add('on');}
   let running=false;
   function play(){
     if(running)return;running=true;reset();
@@ -1240,7 +935,7 @@ document.addEventListener('click',e=>{if(!window.__goal)return;const a=e.target.
   reset();
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(play,350);}},{threshold:.5});
   io.observe(sheet);
-  replay.addEventListener('click',play);
+
 })();
 
 /* ---------- iPhone demo ---------- */
@@ -1356,6 +1051,7 @@ const aurora={a:[.55,.55,.62],b:[.45,.42,.4],c:[1,1,1],d:[0,.33,.67],m:1};
 const chrome={a:[.62,.64,.7],b:[.3,.3,.34],c:[1,1,1],d:[.55,.6,.68],m:.55};
 
 function scene3d(canvas,build){
+  if(!canvas)return null;
   let renderer;try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){return null;}
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,7.2);
@@ -1364,7 +1060,7 @@ function scene3d(canvas,build){
   new ResizeObserver(resize).observe(canvas);resize();
   let visible=true;new IntersectionObserver(es=>visible=es[0].isIntersecting).observe(canvas);
   const clock=new THREE.Clock();
-  (function tick(){const dt=Math.min(clock.getDelta(),.05);if(visible){api.update(clock.elapsedTime*(reduce?.15:1),dt);renderer.render(scene,camera);}requestAnimationFrame(tick);})();
+  (function tick(){const dt=Math.min(clock.getDelta(),.05);if(visible){api.update(reduce?0:clock.elapsedTime,reduce?0:dt);renderer.render(scene,camera);}requestAnimationFrame(tick);})();
   return api;
 }
 
@@ -1381,12 +1077,13 @@ const hero=scene3d(stage,scene=>{
   return {update(t,dt){
     u.uTime.value=t;hover+=(hoverT-hover)*.05;u.uAmp.value=.11+hover*.09;
     const sy=scrollY*.0012;
-    if(!drag){group.rotation.y+=.25*dt+vy;group.rotation.x+=Math.sin(t*.4)*.0015+vx+(sy-scrollY0);vy*=.94;vx*=.94;}
+    if(!drag){group.rotation.y+=.1105*dt+vy;group.rotation.x+=Math.sin(t*.306)*.000595+vx+(sy-scrollY0);vy*=.94;vx*=.94;}
     scrollY0=sy;
-    const a=t*.8;drop.position.set(Math.cos(a)*1.95,Math.sin(a*1.3)*.35,Math.sin(a)*1.95);drop.scale.setScalar(1+Math.sin(t*3)*.08);
+    const a=t*.374;drop.position.set(Math.cos(a)*1.95,Math.sin(a*1.3)*.35,Math.sin(a)*1.95);drop.scale.setScalar(1+Math.sin(t*3)*.08);
   },group};
 });
 if(hero){
+  document.querySelector('.stage-static')?.remove();
   stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId);});
   stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;vy=dx*.0009;vx=dy*.0009;hero.group.rotation.y+=dx*.008;hero.group.rotation.x+=dy*.008;});
   stage.addEventListener('pointerup',()=>drag=false);
@@ -1403,7 +1100,7 @@ scene3d(document.getElementById('phoneLogo'),scene=>{
   const du={...u,uAmp:{value:.06},uFreq:{value:2.4}};
   const drop=new THREE.Mesh(new THREE.IcosahedronGeometry(.26,5),new THREE.ShaderMaterial({vertexShader:vert,fragmentShader:frag,uniforms:du}));
   group.add(drop);group.rotation.set(-.35,.5,0);
-  return {update(t,dt){u.uTime.value=t;group.rotation.y+=.25*dt;group.rotation.x=-.35+Math.sin(t*.4)*.12;
+  return {update(t,dt){u.uTime.value=t;group.rotation.y+=.1105*dt;group.rotation.x=-.35+Math.sin(t*.306)*.08;
     const a=t*.8;drop.position.set(Math.cos(a)*1.95,Math.sin(a*1.3)*.35,Math.sin(a)*1.95);drop.scale.setScalar(1+Math.sin(t*3)*.08);}};
 });
 /* mini product scene in works card: studio-lit headphones */
@@ -1443,5 +1140,10 @@ scene3d(document.getElementById('mini'),(scene,renderer,camera)=>{
 })();
 </script>
 
+
+<script src="preview-interactions.js"></script>
+<script src="mercura-cases.js"></script>
+<script src="mercura-detail.js"></script>
+<script src="mercura-flow.js"></script>
 </body>
 </html>
